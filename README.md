@@ -116,6 +116,17 @@ site and **Configure** (options) to change preferences, set a measured SQM value
 your local horizon (obstacles as `azimuth:altitude` pairs, e.g. `0:15, 90:30, 180:10, 270:25`),
 pick favourite objects, or hide the sidebar panel.
 
+**Measure your horizon with your phone.** In the **Sky** tab, *Measure the horizon with my
+phone* opens a full-screen view with the camera and a cross: stand where your telescope
+stands, in daylight, put the cross on the top of the trees and roofs, press *Record* and turn
+slowly on yourself. AstroCast reads the direction and height of every aim from the phone's
+compass and tilt sensors, shows the covered directions and the profile as it builds up, then
+saves it to the site. Aim once at the Sun (or the Moon) and press *Calibrate* to correct the
+compass (it can be off by several degrees, especially near the metal of a mount). The camera
+and motion sensors need a secure (https) connection to Home Assistant, such as your remote
+address or the Companion app set up with it; without camera, you can sight along the top edge
+of the phone. Administrators only.
+
 **Local weather station (optional).** In **Configure**, choose the temperature and humidity
 sensors of a weather station connected to Home Assistant. The current conditions then use
 your measurements, and the forecast temperature and dew point of the next hours are corrected
@@ -252,8 +263,8 @@ services above, nothing else. Diagnostics round them to ~10 km.
   shield) can differ.
 - The catalog focuses on the ~600 most rewarding deep-sky objects; double stars and
   variable stars are not covered yet.
-- The horizon profile is a simple polyline of `azimuth:altitude` points (no import of
-  panoramas or horizon files yet).
+- The horizon profile is a polyline of `azimuth:altitude` points, entered by hand or measured
+  with a phone (5° resolution); horizon files from other software cannot be imported yet.
 
 ## Development
 

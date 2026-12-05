@@ -6,7 +6,7 @@
  * again every time the forecast is recomputed.
  */
 
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 
 /* ------------------------------------------------------------------ i18n -- */
 
@@ -14,6 +14,43 @@ const STRINGS = {
   en: {
     deep_sky: "Deep sky",
     planetary: "Planetary",
+    horizon_tool: "Measure the horizon with my phone",
+    horizon_tool_hint: "Stand where your telescope stands, in daylight, and follow the top of the trees and roofs with your phone's camera while turning around.",
+    ht_title: "Horizon profile",
+    altitude: "altitude",
+    azimuth: "azimuth",
+    ht_intro: "Stand exactly where your telescope stands, in daylight. Hold the phone in front of you, put the cross on the top of the obstacles (trees, roofs, hills) and turn slowly on yourself, following the skyline. AstroCast reads the direction and height of every aim from the phone's compass and tilt sensors.",
+    ht_calibration_tip: "For a precise orientation, aim at the Sun (or the Moon) once and press Calibrate: the compass of a phone can be off by several degrees, especially near the metal of a telescope mount.",
+    ht_sun_warning: "Never look at the Sun directly: look at the screen.",
+    ht_start: "Start",
+    ht_cancel: "Cancel",
+    ht_close: "Close",
+    ht_record: "Record",
+    ht_pause: "Pause",
+    ht_clear: "Clear",
+    ht_calibrate: "Calibrate",
+    ht_finish: "Finish",
+    ht_save: "Save to AstroCast",
+    ht_resume: "Back to measuring",
+    ht_aim_camera: "Put the cross on the top of the obstacles, press Record and turn slowly on yourself.",
+    ht_no_camera: "Camera unavailable: hold the phone flat at eye level and sight the top of the obstacles along its top edge.",
+    ht_coverage: "{pct} % of the horizon",
+    ht_https: "The camera and the motion sensors only work over a secure (https) connection, for example your Home Assistant remote address, or in the Companion app set up with such an address.",
+    ht_permission: "Access to the motion sensors was refused.",
+    ht_no_sensor: "No motion sensor detected: open AstroCast on your phone.",
+    ht_need_calibration: "This phone does not give the compass direction: aim at the Sun or the Moon and press Calibrate before finishing.",
+    ht_calibrated: "Calibrated on the {body}: correction {offset}°",
+    ht_no_body: "The Sun and the Moon are below the horizon: calibration is not possible now.",
+    ht_nothing: "Nothing was recorded yet.",
+    ht_low_coverage: "Only {pct} % of the horizon was measured: the rest will be interpolated between the measured directions.",
+    ht_review: "{n} points · highest obstacle {max}° towards {dir}",
+    ht_current: "current profile",
+    ht_measured: "measured profile",
+    ht_saved: "Horizon profile saved ({n} points). The site reloads to apply it.",
+    ht_save_error: "Saving failed: {error}",
+    ht_sun: "Sun",
+    ht_moon: "Moon",
+    ht_cardinals: "N,NE,E,SE,S,SW,W,NW",
     narrowband: "Narrowband",
     narrowband_hint: "Moonlit night: narrowband filters (Hα, OIII, SII) still work",
     dew_at: "Dew around",
@@ -172,6 +209,43 @@ const STRINGS = {
   fr: {
     deep_sky: "Ciel profond",
     planetary: "Planétaire",
+    horizon_tool: "Mesurer l'horizon avec mon téléphone",
+    horizon_tool_hint: "Placez-vous à l'emplacement de votre télescope, de jour, et suivez le haut des arbres et des toits avec la caméra du téléphone en tournant sur vous-même.",
+    ht_title: "Profil d'horizon",
+    altitude: "hauteur",
+    azimuth: "azimut",
+    ht_intro: "Placez-vous exactement à l'emplacement de votre télescope, de jour. Tenez le téléphone devant vous, placez la croix sur le haut des obstacles (arbres, toits, collines) et tournez lentement sur vous-même en suivant la ligne d'horizon. AstroCast lit la direction et la hauteur de chaque visée grâce à la boussole et aux capteurs d'inclinaison du téléphone.",
+    ht_calibration_tip: "Pour une orientation précise, visez une fois le Soleil (ou la Lune) et appuyez sur Calibrer : la boussole d'un téléphone peut se tromper de plusieurs degrés, surtout près du métal d'une monture.",
+    ht_sun_warning: "Ne regardez jamais le Soleil directement : regardez l'écran.",
+    ht_start: "Démarrer",
+    ht_cancel: "Annuler",
+    ht_close: "Fermer",
+    ht_record: "Enregistrer",
+    ht_pause: "Pause",
+    ht_clear: "Effacer",
+    ht_calibrate: "Calibrer",
+    ht_finish: "Terminer",
+    ht_save: "Enregistrer dans AstroCast",
+    ht_resume: "Reprendre la mesure",
+    ht_aim_camera: "Placez la croix sur le haut des obstacles, appuyez sur Enregistrer et tournez lentement sur vous-même.",
+    ht_no_camera: "Caméra indisponible : tenez le téléphone à plat, à hauteur d'œil, et visez le haut des obstacles le long de son bord supérieur.",
+    ht_coverage: "{pct} % de l'horizon",
+    ht_https: "La caméra et les capteurs de mouvement ne fonctionnent qu'avec une connexion sécurisée (https), par exemple l'adresse distante de votre Home Assistant, ou dans l'application Companion configurée avec une telle adresse.",
+    ht_permission: "L'accès aux capteurs de mouvement a été refusé.",
+    ht_no_sensor: "Aucun capteur de mouvement détecté : ouvrez AstroCast sur votre téléphone.",
+    ht_need_calibration: "Ce téléphone ne donne pas la direction de la boussole : visez le Soleil ou la Lune et appuyez sur Calibrer avant de terminer.",
+    ht_calibrated: "Calibré sur {body} : correction de {offset}°",
+    ht_no_body: "Le Soleil et la Lune sont sous l'horizon : la calibration n'est pas possible maintenant.",
+    ht_nothing: "Rien n'a encore été enregistré.",
+    ht_low_coverage: "Seulement {pct} % de l'horizon a été mesuré : le reste sera interpolé entre les directions mesurées.",
+    ht_review: "{n} points · obstacle le plus haut {max}° vers {dir}",
+    ht_current: "profil actuel",
+    ht_measured: "profil mesuré",
+    ht_saved: "Profil d'horizon enregistré ({n} points). Le site redémarre pour l'appliquer.",
+    ht_save_error: "L'enregistrement a échoué : {error}",
+    ht_sun: "le Soleil",
+    ht_moon: "la Lune",
+    ht_cardinals: "N,NE,E,SE,S,SO,O,NO",
     narrowband: "Bande étroite",
     narrowband_hint: "Nuit éclairée par la Lune : les filtres à bande étroite (Hα, OIII, SII) restent utilisables",
     dew_at: "Rosée vers",
@@ -374,6 +448,105 @@ function storedNightMode() {
   } catch (_e) {
     return nightFallback;
   }
+}
+
+/* ------------------------------------------------- horizon measurement -- */
+
+const RAD = Math.PI / 180;
+
+function toHorizontal(x, y, z) {
+  const altitude = Math.asin(Math.max(-1, Math.min(1, z))) / RAD;
+  let azimuth = Math.atan2(x, y) / RAD;
+  if (azimuth < 0) azimuth += 360;
+  return { azimuth, altitude };
+}
+
+/** Direction of the rear camera from W3C device orientation angles (degrees).
+ *
+ * The angles describe the rotation R = Rz(alpha)·Rx(beta)·Ry(gamma) from the
+ * device frame to the East-North-Up frame; the rear camera looks along the
+ * device's −Z axis. Using the full rotation keeps the result continuous where
+ * the Euler angles are singular (phone held upright, beta = 90°). */
+export function cameraDirection(alpha, beta, gamma) {
+  const a = alpha * RAD;
+  const b = beta * RAD;
+  const g = gamma * RAD;
+  const [ca, sa, cb, sb, cg, sg] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(g), Math.sin(g)];
+  return toHorizontal(-ca * sg - sa * sb * cg, -sa * sg + ca * sb * cg, -cb * cg);
+}
+
+/** Direction pointed by the top edge of the device (sighting without camera). */
+export function topEdgeDirection(alpha, beta) {
+  const a = alpha * RAD;
+  const b = beta * RAD;
+  return toHorizontal(-Math.sin(a) * Math.cos(b), Math.cos(a) * Math.cos(b), Math.sin(b));
+}
+
+/** Alpha and whether it is referred to north (iOS compass, absolute events). */
+export function orientationAlpha(event) {
+  if (typeof event.webkitCompassHeading === "number" && Number.isFinite(event.webkitCompassHeading)) {
+    return { alpha: (360 - event.webkitCompassHeading) % 360, absolute: true };
+  }
+  if (typeof event.alpha !== "number" || !Number.isFinite(event.alpha)) return null;
+  return { alpha: event.alpha, absolute: event.absolute === true };
+}
+
+export function wrapAngle(deg) {
+  return ((deg % 360) + 360) % 360;
+}
+
+function signedAngle(deg) {
+  const w = wrapAngle(deg);
+  return w > 180 ? w - 360 : w;
+}
+
+function median(values) {
+  const s = [...values].sort((x, y) => x - y);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+/** Median altitude per azimuth bin (null where nothing was recorded). */
+export function horizonBins(samples, { bin = 5, offset = 0, altOffset = 0 } = {}) {
+  const n = Math.round(360 / bin);
+  const bins = Array.from({ length: n }, () => []);
+  for (const s of samples) bins[Math.floor(wrapAngle(s.az + offset) / bin) % n].push(s.alt + altOffset);
+  return bins.map((v) => (v.length ? Math.min(90, Math.max(0, median(v))) : null));
+}
+
+/** Profile [[azimuth, altitude], ...] from bins, simplified (Douglas–Peucker)
+ * within ``tolerance`` degrees of altitude. Unmeasured directions are left out:
+ * AstroCast interpolates between the measured ones. */
+export function horizonProfile(bins, tolerance = 1) {
+  const bin = 360 / bins.length;
+  const points = bins
+    .map((alt, i) => (alt === null ? null : [Math.round((i + 0.5) * bin * 10) / 10, Math.round(alt * 10) / 10]))
+    .filter(Boolean);
+  if (points.length <= 2) return points;
+  const keep = new Array(points.length).fill(false);
+  keep[0] = true;
+  keep[points.length - 1] = true;
+  const stack = [[0, points.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop();
+    const [x0, y0] = points[i];
+    const [x1, y1] = points[j];
+    let worst = -1;
+    let dmax = 0;
+    for (let k = i + 1; k < j; k++) {
+      const [x, y] = points[k];
+      const d = Math.abs(y - (y0 + ((y1 - y0) * (x - x0)) / (x1 - x0)));
+      if (d > dmax) {
+        dmax = d;
+        worst = k;
+      }
+    }
+    if (worst >= 0 && dmax > tolerance) {
+      keep[worst] = true;
+      stack.push([i, worst], [worst, j]);
+    }
+  }
+  return points.filter((_, k) => keep[k]);
 }
 
 function confidenceKey(value) {
@@ -1391,7 +1564,12 @@ class AstroCastView extends HTMLElement {
     const time = new Date(t0 + idx * step).toISOString();
     return `<div class="section-title">${esc(this.t("sky_time"))} ${esc(this.fmtDateTime(time))}</div>
       <svg class="skymap" viewBox="0 0 ${2 * C} ${2 * C}" role="img" aria-label="${esc(this.t("sky"))}" style="color:var(--primary-text-color)">${parts.join("")}</svg>
-      <input type="range" id="skyrange" min="0" max="${n - 1}" value="${idx}" aria-label="${esc(this.t("sky_time"))}">`;
+      <input type="range" id="skyrange" min="0" max="${n - 1}" value="${idx}" aria-label="${esc(this.t("sky_time"))}">
+      ${
+        this.isAdmin
+          ? `<div class="note">${esc(this.t("horizon_tool_hint"))}</div><button class="chip" id="horizontool">📷 ${esc(this.t("horizon_tool"))}</button>`
+          : ""
+      }`;
   }
 
   /* ---------------------------------------------------------- events -- */
@@ -1409,6 +1587,14 @@ class AstroCastView extends HTMLElement {
       this._render();
     });
     root.getElementById("nightmode")?.addEventListener("click", () => this._toggleNightMode());
+    root.getElementById("horizontool")?.addEventListener("click", () =>
+      AstroCastHorizonTool.open({
+        hass: this._hass,
+        entryId: this._data.entry_id,
+        lang: this.lang,
+        horizon: this._data.site.horizon || [],
+      }),
+    );
     root.querySelectorAll("[data-night]").forEach((el) =>
       el.addEventListener("click", () => {
         this._nightIndex = Number(el.dataset.night);
@@ -1635,6 +1821,428 @@ class AstroCastPanel extends AstroCastView {
   }
 }
 
+/* --------------------------------------------------------- horizon tool -- */
+
+const TOOL_STYLES = `
+:host { position: fixed; inset: 0; z-index: 10000; display: block; background: #000; color: #fff;
+  font-family: var(--paper-font-body1_-_font-family, Roboto, "Segoe UI", system-ui, sans-serif); }
+* { box-sizing: border-box; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cross { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 2px #000); }
+.top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 14px; background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,0)); }
+.readout { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px #000; line-height: 1.1; }
+.readout small { display: block; font-size: .78rem; font-weight: 500; opacity: .85; }
+.hint { position: relative; margin: 0 14px; font-size: .88rem; line-height: 1.35; text-shadow: 0 1px 3px #000; }
+.bottom { position: relative; margin-top: auto; padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.85) 30%); }
+.row { display: flex; align-items: center; gap: 12px; }
+.ring { flex: 0 0 auto; width: 92px; height: 92px; }
+.chart { flex: 1 1 auto; height: 92px; min-width: 0; }
+.cov { font-size: .8rem; opacity: .9; margin-top: 4px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+button { font: inherit; font-size: .92rem; border: none; border-radius: 999px; padding: 10px 15px; background: rgba(255,255,255,.18); color: #fff; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: #03a9f4; }
+button.rec { background: #d64545; }
+button.icon { padding: 6px 12px; font-size: 1.1rem; background: rgba(0,0,0,.45); }
+.panel { margin: auto; width: 100%; max-width: 560px; padding: calc(env(safe-area-inset-top, 0px) + 20px) 20px calc(env(safe-area-inset-bottom, 0px) + 20px); line-height: 1.45; overflow: auto; max-height: 100%; }
+.panel h2 { margin: 0 0 12px; font-size: 1.3rem; }
+.panel p { margin: 0 0 10px; font-size: .95rem; }
+.panel .warn { color: #f2b630; }
+.panel svg { width: 100%; height: auto; background: rgba(255,255,255,.06); border-radius: 10px; margin: 8px 0; }
+.legend { display: flex; gap: 14px; font-size: .8rem; opacity: .9; margin-bottom: 8px; }
+.legend i { display: inline-block; width: 16px; height: 3px; margin-right: 5px; vertical-align: middle; }
+.toast { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); max-width: 86%; text-align: center;
+  background: rgba(0,0,0,.8); padding: 9px 14px; border-radius: 10px; font-size: .9rem; pointer-events: none; }
+`;
+
+const TOOL_BIN = 5; // degrees of azimuth per bin
+const TOOL_MAX_SAMPLES = 40000;
+const TOOL_EMPTY = "rgba(255,255,255,.22)";
+
+class AstroCastHorizonTool extends HTMLElement {
+  /** Open the full-screen tool (it lives outside the card, which re-renders). */
+  static open(options) {
+    const el = document.createElement("astrocast-horizon-tool");
+    el._opts = options;
+    document.body.appendChild(el);
+    return el;
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._samples = [];
+    this._recording = false;
+    this._offset = 0;
+    this._altOffset = 0;
+    this._calibrated = false;
+    this._absolute = null;
+    this._last = null;
+    this._stream = null;
+    this._aim = "camera";
+    this._step = "intro";
+    this._frame = null;
+  }
+
+  connectedCallback() {
+    this._render();
+  }
+
+  disconnectedCallback() {
+    this._stop();
+  }
+
+  t(key, params) {
+    const lang = this._opts?.lang === "fr" ? "fr" : "en";
+    let text = STRINGS[lang][key] ?? STRINGS.en[key] ?? key;
+    if (params) for (const [k, v] of Object.entries(params)) text = text.replace(`{${k}}`, v);
+    return text;
+  }
+
+  _direction(az) {
+    const names = this.t("ht_cardinals").split(",");
+    return names[Math.round(wrapAngle(az) / 45) % 8];
+  }
+
+  _bins() {
+    return horizonBins(this._samples, { bin: TOOL_BIN, offset: this._offset, altOffset: this._altOffset });
+  }
+
+  /* ------------------------------------------------------------ screens */
+
+  _render() {
+    const root = this.shadowRoot;
+    if (this._step === "measure") {
+      root.innerHTML = `<style>${TOOL_STYLES}</style>${this._measureScreen()}`;
+      const video = root.getElementById("video");
+      if (video && this._stream) {
+        video.srcObject = this._stream;
+        video.play().catch(() => {});
+      }
+      this._els = {
+        az: root.getElementById("az"),
+        alt: root.getElementById("alt"),
+        cov: root.getElementById("cov"),
+        segs: [...root.querySelectorAll(".seg")],
+        heading: root.getElementById("heading"),
+        curve: root.getElementById("curve"),
+        rec: root.getElementById("rec"),
+        toast: root.getElementById("toast"),
+      };
+      this._update();
+    } else {
+      this._els = null;
+      root.innerHTML = `<style>${TOOL_STYLES}</style><div class="screen">${this._panelScreen()}</div>`;
+    }
+    this._bind();
+  }
+
+  _panelScreen() {
+    if (this._step === "intro") {
+      const secure = window.isSecureContext;
+      return `<div class="panel"><h2>📷 ${esc(this.t("ht_title"))}</h2>
+        <p>${esc(this.t("ht_intro"))}</p>
+        <p>${esc(this.t("ht_calibration_tip"))}</p>
+        <p class="warn">☀ ${esc(this.t("ht_sun_warning"))}</p>
+        ${secure ? "" : `<p class="warn">${esc(this.t("ht_https"))}</p>`}
+        <div class="buttons"><button class="primary" id="start" ${secure ? "" : "disabled"}>${esc(this.t("ht_start"))}</button><button id="close">${esc(this.t("ht_cancel"))}</button></div></div>`;
+    }
+    if (this._step === "error") {
+      return `<div class="panel"><h2>${esc(this.t("ht_title"))}</h2><p class="warn">${esc(this._error)}</p>
+        <div class="buttons"><button id="close">${esc(this.t("ht_close"))}</button></div></div>`;
+    }
+    if (this._step === "review") return this._reviewScreen();
+    return `<div class="panel"><h2>${esc(this.t("ht_title"))}</h2><p>${esc(this._message)}</p>
+      <div class="buttons"><button class="primary" id="close">${esc(this.t("ht_close"))}</button></div></div>`;
+  }
+
+  _measureScreen() {
+    const C = 46;
+    const pt = (r, a) => [C + r * Math.sin(a * RAD), C - r * Math.cos(a * RAD)];
+    const segments = [];
+    for (let i = 0; i < 360 / TOOL_BIN; i++) {
+      const a0 = i * TOOL_BIN + 0.4;
+      const a1 = (i + 1) * TOOL_BIN - 0.4;
+      const [x0, y0] = pt(44, a0);
+      const [x1, y1] = pt(44, a1);
+      const [x2, y2] = pt(30, a1);
+      const [x3, y3] = pt(30, a0);
+      const f = (v) => v.toFixed(2);
+      segments.push(`<path class="seg" d="M${f(x0)},${f(y0)} A44,44 0 0 1 ${f(x1)},${f(y1)} L${f(x2)},${f(y2)} A30,30 0 0 0 ${f(x3)},${f(y3)} Z" fill="${TOOL_EMPTY}"/>`);
+    }
+    const labels = this.t("ht_cardinals").split(",");
+    const cardinals = [0, 2, 4, 6]
+      .map((k) => {
+        const [x, y] = pt(20, k * 45);
+        return `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-size="9" text-anchor="middle" fill="#fff">${esc(labels[k])}</text>`;
+      })
+      .join("");
+    const camera = this._aim === "camera";
+    return `<div class="screen">
+      ${camera ? `<video id="video" playsinline muted autoplay></video>` : ""}
+      ${camera ? `<svg class="cross" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="16" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 42H30M54 42H84M42 0V30M42 54V84" stroke="#fff" stroke-width="2"/><circle cx="42" cy="42" r="2.5" fill="#f33"/></svg>` : ""}
+      <div class="top">
+        <div class="readout"><span id="az">—</span><small>${esc(this.t("azimuth"))}</small></div>
+        <div class="readout" style="text-align:right"><span id="alt">—</span><small>${esc(this.t("altitude"))}</small></div>
+        <button class="icon" id="close" aria-label="${esc(this.t("ht_close"))}">✕</button>
+      </div>
+      <div class="hint">${esc(this.t(camera ? "ht_aim_camera" : "ht_no_camera"))}</div>
+      <div class="toast" id="toast" hidden></div>
+      <div class="bottom">
+        <div class="row">
+          <svg class="ring" viewBox="0 0 92 92" aria-hidden="true">${segments.join("")}${cardinals}<line id="heading" x1="46" y1="46" x2="46" y2="2" stroke="#f33" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <svg class="chart" viewBox="0 0 360 92" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="91" x2="360" y2="91" stroke="rgba(255,255,255,.4)"/>
+            ${[90, 180, 270].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="92" stroke="rgba(255,255,255,.15)"/>`).join("")}
+            <path id="curve" d="" fill="none" stroke="#f2b630" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+        <div class="cov" id="cov"></div>
+        <div class="buttons">
+          <button class="rec" id="rec"></button>
+          <button id="clear">${esc(this.t("ht_clear"))}</button>
+          <button id="calibrate">☀ ${esc(this.t("ht_calibrate"))}</button>
+          <button class="primary" id="finish">${esc(this.t("ht_finish"))}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  _chart(bins, existing, width = 360, height = 120) {
+    const measured = bins.filter((v) => v !== null);
+    const highest = Math.max(0, ...measured, ...existing.map((p) => p[1]));
+    const top = Math.max(30, Math.ceil((highest + 5) / 10) * 10);
+    const y = (alt) => height - (alt / top) * height;
+    const bin = 360 / bins.length;
+    let path = "";
+    bins.forEach((v, i) => {
+      if (v === null) return;
+      const x = (i + 0.5) * bin * (width / 360);
+      path += `${path && i > 0 && bins[i - 1] !== null ? "L" : "M"}${x.toFixed(1)},${y(v).toFixed(1)} `;
+    });
+    const current = [...existing].sort((a, b) => a[0] - b[0]);
+    const currentPath = current.length
+      ? `M${current.map((p) => `${((p[0] * width) / 360).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" L")}`
+      : "";
+    const labels = this.t("ht_cardinals").split(",");
+    const axis = [0, 2, 4, 6, 8]
+      .map((k) => `<text x="${Math.min(width - 6, Math.max(6, (k * 45 * width) / 360))}" y="${height + 13}" font-size="10" text-anchor="middle" fill="#fff" fill-opacity=".8">${esc(labels[k % 8])}</text>`)
+      .join("");
+    return `<svg viewBox="0 -6 ${width} ${height + 22}" aria-hidden="true">
+      <text x="2" y="4" font-size="9" fill="#fff" fill-opacity=".7">${top}°</text>
+      <line x1="0" y1="${height}" x2="${width}" y2="${height}" stroke="rgba(255,255,255,.4)"/>
+      ${currentPath ? `<path d="${currentPath}" fill="none" stroke="#9aa4ff" stroke-width="1.6" stroke-dasharray="5 4"/>` : ""}
+      <path d="${path}" fill="none" stroke="#f2b630" stroke-width="2.2"/>${axis}</svg>`;
+  }
+
+  _reviewScreen() {
+    const bins = this._bins();
+    const points = horizonProfile(bins, 1);
+    const filled = bins.filter((v) => v !== null).length;
+    const pct = Math.round((100 * filled) / bins.length);
+    let maxAlt = 0;
+    let maxAz = 0;
+    bins.forEach((v, i) => {
+      if (v !== null && v > maxAlt) {
+        maxAlt = v;
+        maxAz = (i + 0.5) * TOOL_BIN;
+      }
+    });
+    this._points = points;
+    const existing = this._opts?.horizon || [];
+    return `<div class="panel"><h2>${esc(this.t("ht_title"))}</h2>
+      ${this._chart(bins, existing)}
+      <div class="legend"><span><i style="background:#f2b630"></i>${esc(this.t("ht_measured"))}</span>${existing.length ? `<span><i style="background:#9aa4ff"></i>${esc(this.t("ht_current"))}</span>` : ""}</div>
+      <p>${esc(this.t("ht_review", { n: points.length, max: Math.round(maxAlt), dir: `${this._direction(maxAz)} (${Math.round(maxAz)}°)` }))}</p>
+      ${pct < 80 ? `<p class="warn">${esc(this.t("ht_low_coverage", { pct }))}</p>` : ""}
+      <div class="buttons"><button class="primary" id="save">${esc(this.t("ht_save"))}</button><button id="resume">${esc(this.t("ht_resume"))}</button><button id="close">${esc(this.t("ht_cancel"))}</button></div></div>`;
+  }
+
+  /* ------------------------------------------------------------ actions */
+
+  _bind() {
+    const root = this.shadowRoot;
+    root.getElementById("close")?.addEventListener("click", () => this.remove());
+    root.getElementById("start")?.addEventListener("click", () => this._start());
+    root.getElementById("rec")?.addEventListener("click", () => {
+      this._recording = !this._recording;
+      this._update();
+    });
+    root.getElementById("clear")?.addEventListener("click", () => {
+      this._samples = [];
+      this._update();
+    });
+    root.getElementById("calibrate")?.addEventListener("click", () => this._calibrate());
+    root.getElementById("finish")?.addEventListener("click", () => this._finish());
+    root.getElementById("resume")?.addEventListener("click", () => {
+      this._step = "measure";
+      this._render();
+    });
+    root.getElementById("save")?.addEventListener("click", () => this._save());
+  }
+
+  _fail(key) {
+    this._stop();
+    this._error = this.t(key);
+    this._step = "error";
+    this._render();
+  }
+
+  async _start() {
+    if (!window.isSecureContext) {
+      this._fail("ht_https");
+      return;
+    }
+    // iOS only grants the motion sensors from the button press itself.
+    try {
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        if ((await DeviceOrientationEvent.requestPermission()) !== "granted") throw new Error("denied");
+      }
+    } catch (_e) {
+      this._fail("ht_permission");
+      return;
+    }
+    this._onOrientation = (ev) => this._handleOrientation(ev);
+    this._eventName = "ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
+    window.addEventListener(this._eventName, this._onOrientation);
+    try {
+      this._stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+      this._aim = "camera";
+    } catch (_e) {
+      this._stream = null;
+      this._aim = "edge";
+    }
+    this._step = "measure";
+    this._render();
+    this._watchdog = setTimeout(() => {
+      if (!this._last) this._fail("ht_no_sensor");
+    }, 4000);
+  }
+
+  _handleOrientation(ev) {
+    const orientation = orientationAlpha(ev);
+    if (!orientation || typeof ev.beta !== "number") return;
+    if (this._absolute === null) this._absolute = orientation.absolute;
+    this._last =
+      this._aim === "camera"
+        ? cameraDirection(orientation.alpha, ev.beta, typeof ev.gamma === "number" ? ev.gamma : 0)
+        : topEdgeDirection(orientation.alpha, ev.beta);
+    if (this._recording && this._samples.length < TOOL_MAX_SAMPLES) {
+      this._samples.push({ az: this._last.azimuth, alt: this._last.altitude });
+    }
+    if (!this._frame) this._frame = requestAnimationFrame(() => this._update());
+  }
+
+  _update() {
+    this._frame = null;
+    const els = this._els;
+    if (this._step !== "measure" || !els) return;
+    if (this._last) {
+      const az = wrapAngle(this._last.azimuth + this._offset);
+      els.az.textContent = `${Math.round(az) % 360}° ${this._direction(az)}`;
+      els.alt.textContent = `${(this._last.altitude + this._altOffset).toFixed(1)}°`;
+      els.heading.setAttribute("transform", `rotate(${az.toFixed(1)} 46 46)`);
+    }
+    const bins = this._bins();
+    bins.forEach((v, i) => els.segs[i]?.setAttribute("fill", v === null ? TOOL_EMPTY : "#3fb950"));
+    const top = Math.max(30, ...bins.filter((v) => v !== null).map((v) => v + 5));
+    let d = "";
+    bins.forEach((v, i) => {
+      if (v === null) return;
+      const x = (i + 0.5) * TOOL_BIN;
+      d += `${d && i > 0 && bins[i - 1] !== null ? "L" : "M"}${x},${(91 - (v / top) * 88).toFixed(1)} `;
+    });
+    els.curve.setAttribute("d", d);
+    const filled = bins.filter((v) => v !== null).length;
+    els.cov.textContent = this.t("ht_coverage", { pct: Math.round((100 * filled) / bins.length) });
+    els.rec.textContent = this._recording ? `⏸ ${this.t("ht_pause")}` : `⏺ ${this.t("ht_record")}`;
+  }
+
+  _toast(text) {
+    const el = this._els?.toast;
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      el.hidden = true;
+    }, 3500);
+  }
+
+  async _calibrate() {
+    const aim = this._last;
+    if (!aim) return;
+    let sky;
+    try {
+      sky = await this._opts.hass.callWS({ type: "astrocast/sky_position", entry_id: this._opts.entryId });
+    } catch (err) {
+      this._toast(err?.message || String(err));
+      return;
+    }
+    let body = null;
+    if (sky.sun.altitude > 2) body = ["ht_sun", sky.sun];
+    else if (sky.moon.altitude > 2) body = ["ht_moon", sky.moon];
+    if (!body) {
+      this._toast(this.t("ht_no_body"));
+      return;
+    }
+    const [name, position] = body;
+    this._offset = signedAngle(position.azimuth - aim.azimuth);
+    // A large altitude difference means the aim was off rather than the sensor.
+    const altError = position.altitude - aim.altitude;
+    this._altOffset = Math.abs(altError) <= 5 ? altError : 0;
+    this._calibrated = true;
+    this._toast(this.t("ht_calibrated", { body: this.t(name), offset: this._offset.toFixed(1) }));
+    this._update();
+  }
+
+  _finish() {
+    if (!this._samples.length) {
+      this._toast(this.t("ht_nothing"));
+      return;
+    }
+    if (!this._absolute && !this._calibrated) {
+      this._toast(this.t("ht_need_calibration"));
+      return;
+    }
+    this._recording = false;
+    this._step = "review";
+    this._render();
+  }
+
+  async _save() {
+    try {
+      await this._opts.hass.callWS({ type: "astrocast/horizon", entry_id: this._opts.entryId, points: this._points });
+    } catch (err) {
+      this._message = this.t("ht_save_error", { error: err?.message || String(err) });
+      this._step = "done";
+      this._render();
+      return;
+    }
+    this._stop();
+    this._message = this.t("ht_saved", { n: this._points.length });
+    this._step = "done";
+    this._render();
+  }
+
+  _stop() {
+    clearTimeout(this._watchdog);
+    if (this._frame) cancelAnimationFrame(this._frame);
+    this._frame = null;
+    if (this._onOrientation) {
+      window.removeEventListener(this._eventName, this._onOrientation);
+      this._onOrientation = null;
+    }
+    if (this._stream) {
+      for (const track of this._stream.getTracks()) track.stop();
+      this._stream = null;
+    }
+  }
+}
+
 /* --------------------------------------------------------------- editor -- */
 
 class AstroCastCardEditor extends HTMLElement {
@@ -1728,6 +2336,7 @@ class AstroCastCardEditor extends HTMLElement {
 if (!customElements.get("astrocast-card")) customElements.define("astrocast-card", AstroCastCard);
 if (!customElements.get("astrocast-panel")) customElements.define("astrocast-panel", AstroCastPanel);
 if (!customElements.get("astrocast-card-editor")) customElements.define("astrocast-card-editor", AstroCastCardEditor);
+if (!customElements.get("astrocast-horizon-tool")) customElements.define("astrocast-horizon-tool", AstroCastHorizonTool);
 
 window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === "astrocast-card")) {

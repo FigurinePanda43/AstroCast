@@ -3,6 +3,20 @@
 All notable changes to AstroCast are documented here. The project follows
 [semantic versioning](https://semver.org/); 0.x releases are beta releases.
 
+## [0.4.0] – 2026-12-05
+
+### Added
+- **Horizon profile measured with the phone.** From the *Sky* tab, a full-screen view uses the
+  phone's camera and motion sensors: follow the top of the obstacles with the cross while
+  turning around, and AstroCast builds the profile (median per 5° of azimuth, simplified to a
+  few points within 1°) and saves it to the site. The compass can be calibrated by aiming at
+  the Sun or the Moon (required on phones that do not give an absolute heading); without
+  camera, the top edge of the phone is used to sight. Needs a secure (https) connection;
+  administrators only.
+- Websocket commands `astrocast/sky_position` (Sun and Moon position now) and
+  `astrocast/horizon` (save a profile).
+- Unit tests of the card's orientation and profile maths, run in CI with Node.
+
 ## [0.3.0] – 2026-10-28
 
 ### Added

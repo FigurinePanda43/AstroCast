@@ -9,11 +9,14 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.util import dt as dt_util
 import voluptuous as vol
 
-from .const import CONF_FAVORITES, DOMAIN
+from .const import CONF_FAVORITES, CONF_HORIZON, DOMAIN
 from .coordinator import AstroCastCoordinator, signal_update
-from .engine.ephemeris import PLANETS
+from .engine.ephemeris import PLANETS, snapshot
+from .engine.horizon import HorizonError, format_horizon, parse_horizon
+from .engine.timeutil import iso
 from .i18n import body_name, lang_of
 from .serialize import forecast_to_dict
 from .services import async_set_favorite, object_visibility, resolve_object
@@ -28,6 +31,8 @@ def async_setup_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_object)
     websocket_api.async_register_command(hass, ws_search)
     websocket_api.async_register_command(hass, ws_favorite)
+    websocket_api.async_register_command(hass, ws_sky_position)
+    websocket_api.async_register_command(hass, ws_horizon)
 
 
 def _loaded(hass: HomeAssistant) -> list[Any]:
@@ -259,3 +264,66 @@ async def ws_favorite(
             return
     favorites = await async_set_favorite(hass, coordinator, object_id, msg["favorite"])
     connection.send_result(msg["id"], {CONF_FAVORITES: favorites})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "astrocast/sky_position",
+        vol.Optional("entry_id"): str,
+    }
+)
+@websocket_api.async_response
+async def ws_sky_position(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Sun and Moon positions at the site right now (to calibrate a phone compass)."""
+    coordinator = _coordinator(hass, connection, msg)
+    if coordinator is None:
+        return
+    now = dt_util.utcnow()
+    snap = await hass.async_add_executor_job(snapshot, coordinator.site.location, now)
+    connection.send_result(
+        msg["id"],
+        {
+            "time": iso(now),
+            "sun": {"azimuth": round(snap.sun_az, 2), "altitude": round(snap.sun_alt, 2)},
+            "moon": {"azimuth": round(snap.moon_az, 2), "altitude": round(snap.moon_alt, 2)},
+        },
+    )
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "astrocast/horizon",
+        vol.Required("points"): vol.All(
+            [vol.All([vol.Coerce(float)], vol.Length(min=2, max=2))], vol.Length(max=360)
+        ),
+        vol.Optional("entry_id"): str,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_horizon(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Save a horizon profile, e.g. measured with a phone (administrators only).
+
+    An empty list removes the profile. The entry reloads with the new options.
+    """
+    coordinator = _coordinator(hass, connection, msg)
+    if coordinator is None:
+        return
+    points = tuple((round(az % 360.0, 1), round(alt, 1)) for az, alt in msg["points"])
+    try:
+        horizon = parse_horizon(format_horizon(points))
+    except HorizonError:
+        connection.send_error(msg["id"], "invalid_horizon", "Altitudes must be within -5..90°")
+        return
+    entry = coordinator.config_entry
+    options = dict(entry.options)
+    if horizon:
+        options[CONF_HORIZON] = format_horizon(horizon)
+    else:
+        options.pop(CONF_HORIZON, None)
+    hass.config_entries.async_update_entry(entry, options=options)
+    connection.send_result(msg["id"], {"horizon": options.get(CONF_HORIZON, "")})

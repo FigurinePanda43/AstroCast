@@ -109,6 +109,18 @@ déplacer ou renommer un site, **Configurer** (options) de changer les préfére
 mesure SQM, décrire votre horizon local (obstacles sous forme de couples `azimut:hauteur`, par
 ex. `0:15, 90:30, 180:10, 270:25`), choisir des objets favoris ou masquer le panneau latéral.
 
+**Mesurer son horizon avec son téléphone.** Dans l'onglet **Ciel**, *Mesurer l'horizon avec
+mon téléphone* ouvre une vue plein écran avec la caméra et une croix : placez-vous à
+l'emplacement de votre télescope, de jour, placez la croix sur le haut des arbres et des
+toits, appuyez sur *Enregistrer* et tournez lentement sur vous-même. AstroCast lit la
+direction et la hauteur de chaque visée grâce à la boussole et aux capteurs d'inclinaison du
+téléphone, affiche les directions couvertes et le profil qui se dessine, puis l'enregistre
+pour le site. Visez une fois le Soleil (ou la Lune) et appuyez sur *Calibrer* pour corriger la
+boussole (elle peut se tromper de plusieurs degrés, surtout près du métal d'une monture). La
+caméra et les capteurs de mouvement exigent une connexion sécurisée (https) à Home Assistant,
+par exemple votre adresse distante ou l'application Companion configurée avec elle ; sans
+caméra, on peut viser le long du bord supérieur du téléphone. Réservé aux administrateurs.
+
 **Station météo locale (facultatif).** Dans **Configurer**, choisissez les capteurs de
 température et d'humidité d'une station météo reliée à Home Assistant. Les conditions
 actuelles utilisent alors vos mesures, et la température et le point de rosée prévus pour
@@ -219,8 +231,9 @@ services météo ci-dessus. Les diagnostics les arrondissent à ~10 km.
   les conditions locales (fond de vallée, herbe, pare-buée) peuvent différer.
 - Le catalogue se concentre sur les ~600 objets du ciel profond les plus intéressants ; les
   étoiles doubles et variables ne sont pas encore couvertes.
-- Le profil d'horizon est une simple ligne brisée de points `azimut:hauteur` (pas encore
-  d'import de panorama ou de fichier d'horizon).
+- Le profil d'horizon est une ligne brisée de points `azimut:hauteur`, saisie à la main ou
+  mesurée au téléphone (résolution de 5°) ; les fichiers d'horizon d'autres logiciels ne
+  peuvent pas encore être importés.
 
 ## Licences et remerciements
 

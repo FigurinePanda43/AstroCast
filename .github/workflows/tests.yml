@@ -26,6 +26,8 @@ jobs:
           node-version: "22"
       - name: Check the frontend module syntax
         run: node --check custom_components/astrocast/frontend/astrocast-card.js
+      - name: Frontend unit tests
+        run: node --test tests/frontend/*.test.mjs
 
   pytest:
     name: Pytest
